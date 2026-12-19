@@ -1,8 +1,37 @@
 # mydemoapp-appium-android
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
+  <img src="docs/readme/banner-light.svg" alt="mydemoapp-appium-android. Appium tests for the Sauce Labs My Demo App on Android, run on the Android emulator that GitHub Actions provides." width="100%">
+</picture>
+
+[![Android E2E](https://github.com/rohi-mahajan6/mydemoapp-appium-android/actions/workflows/e2e.yml/badge.svg)](https://github.com/rohi-mahajan6/mydemoapp-appium-android/actions/workflows/e2e.yml)
+[![Top language](https://img.shields.io/github/languages/top/rohi-mahajan6/mydemoapp-appium-android)](https://github.com/rohi-mahajan6/mydemoapp-appium-android)
+[![Appium](https://img.shields.io/badge/Appium-2.19.0-662D91?logo=appium&logoColor=white)](https://appium.io)
+[![TestNG](https://img.shields.io/badge/TestNG-7.12.0-red)](https://testng.org)
+[![Allure](https://img.shields.io/badge/Allure-report-orange)](https://rohi-mahajan6.github.io/mydemoapp-appium-android/)
+[![Android](https://img.shields.io/badge/Android-12%20%28API%2031%29-3DDC84?logo=android&logoColor=white)](https://developer.android.com)
+[![License: MIT](https://img.shields.io/github/license/rohi-mahajan6/mydemoapp-appium-android)](LICENSE)
+
+![Allure report overview on GitHub Pages](docs/readme/allure-overview.png)
+
+The [Allure report](https://rohi-mahajan6.github.io/mydemoapp-appium-android/) on GitHub Pages, published from `main`: 10 test cases, 100% passed. The date and times are shown in the viewer's time zone.
+
 Appium tests for the Sauce Labs [My Demo App](https://github.com/saucelabs/my-demo-app-android) on Android. They run on the Android emulator that GitHub Actions provides.
 
+> [!NOTE]
 > The app is Sauce Labs' public demo app for practising mobile automation. This project is not affiliated with Sauce Labs. The APK is downloaded from the official release in CI and checked against a fixed SHA-256. It is never committed to this repository.
+
+## Contents
+
+- [1. Stack](#1-stack)
+- [2. What is tested](#2-what-is-tested)
+- [3. Findings](#3-findings)
+- [4. CI pipeline](#4-ci-pipeline)
+- [5. Execution evidence](#5-execution-evidence)
+- [Quick start](#quick-start)
+- [6. Run locally](#6-run-locally)
+- [License](#license)
 
 ## 1. Stack
 
@@ -62,6 +91,18 @@ Also seen, not counted as an app finding: on the emulator Appium can set the GPS
    - runs the TestNG suite with Maven.
 6. The Allure report is built and published to GitHub Pages from `main`. The raw Allure results, the TestNG reports, `appium.log` and `logcat.txt` are uploaded as artifacts.
 
+```mermaid
+flowchart LR
+    A[setup Java 17, Node<br/>enable KVM] --> B[download APK<br/>check SHA-256]
+    B --> C[install Appium<br/>and UiAutomator2]
+    C --> D[compile tests]
+    D --> E[(emulator snapshot<br/>cache)]
+    E --> F[android-emulator-runner<br/>ci/run-tests.sh]
+    F --> G[Allure report]
+    F --> H[artifacts: results,<br/>appium.log, logcat.txt]
+    G --> I[GitHub Pages]
+```
+
 ## 5. Execution evidence
 
 CI run [45452401750](https://github.com/rohi-mahajan6/mydemoapp-appium-android/actions/runs/45452401750), commit `6eead6d`, 2026-11-24, on the GitHub-hosted emulator (Android 12, API 31). **10 passed, 0 failed, 0 skipped.** The test step took 194 s. [Allure report](https://rohi-mahajan6.github.io/mydemoapp-appium-android/).
@@ -89,6 +130,20 @@ Earlier runs, and what each one fixed:
 - [45450932364](https://github.com/rohi-mahajan6/mydemoapp-appium-android/actions/runs/45450932364): 8 passed, 2 failed.
   - The cart only empties on Continue Shopping (APP-002).
   - Reading the position back is not supported on the emulator, so it is now recorded only.
+
+![GitHub Actions page of the green run on main](docs/readme/ci-run.png)
+
+The public page of [run 45459616249](https://github.com/rohi-mahajan6/mydemoapp-appium-android/actions/runs/45459616249), the latest run on `main` (commit `e7db94f`), green.
+
+## Quick start
+
+The command from [Run locally](#6-run-locally), with the output I got on a local run (Java 17, Maven). No emulator was started.
+
+```bash
+mvn -B test-compile
+```
+
+Ends with `BUILD SUCCESS`. The tests themselves run in CI; see [Execution evidence](#5-execution-evidence).
 
 ## 6. Run locally
 
