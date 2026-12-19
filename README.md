@@ -2,7 +2,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/readme/banner-dark.svg">
-  <img src="docs/readme/banner-light.svg" alt="mydemoapp-appium-android. Appium tests for the Sauce Labs My Demo App on Android, run on the Android emulator that GitHub Actions provides." width="100%">
+  <img src="docs/readme/banner-light.svg" alt="mydemoapp-appium-android. Appium tests for the Sauce Labs My Demo App, run on the GitHub Actions Android emulator" width="100%">
 </picture>
 
 [![Android E2E](https://github.com/rohi-mahajan6/mydemoapp-appium-android/actions/workflows/e2e.yml/badge.svg)](https://github.com/rohi-mahajan6/mydemoapp-appium-android/actions/workflows/e2e.yml)
